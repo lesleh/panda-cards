@@ -9,6 +9,7 @@ import {
   RotateCcw,
   CheckCircle,
 } from "lucide-react";
+import Flashcard from "./Flashcard";
 
 type Card = {
   id: string;
@@ -154,49 +155,11 @@ export default function StudyMode({ deck }: StudyPageProps) {
 
       {/* Flashcard */}
       <div className="max-w-2xl mx-auto">
-        <div
-          className={`relative bg-white rounded-xl shadow-lg border-2 cursor-pointer transition-all duration-300 min-h-96 ${
-            isFlipped ? "border-green-200" : "border-blue-200"
-          }`}
-          onClick={() => setIsFlipped(!isFlipped)}
-        >
-          <div className="p-8 flex flex-col justify-center items-center text-center min-h-96">
-            {!isFlipped ? (
-              <>
-                <div className="text-sm font-medium text-blue-600 mb-4">
-                  FRONT
-                </div>
-                <div className="text-2xl text-gray-900 mb-6">
-                  {currentCard.front}
-                </div>
-                <div className="text-sm text-gray-500">
-                  Click to reveal answer
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="text-sm font-medium text-green-600 mb-4">
-                  BACK
-                </div>
-                <div className="text-2xl text-gray-900 mb-6">
-                  {currentCard.back}
-                </div>
-                {currentCard.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-2 justify-center">
-                    {currentCard.tags.map((tag, index) => (
-                      <span
-                        key={index}
-                        className="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded-full"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-        </div>
+        <Flashcard
+          card={currentCard}
+          isFlipped={isFlipped}
+          onFlip={() => setIsFlipped(!isFlipped)}
+        />
 
         {/* Controls */}
         <div className="flex justify-between items-center mt-6">
