@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* Custom utilities for 3D card flip animation */
+.backface-hidden {
+  backface-visibility: hidden;
+}
