@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(
@@ -27,13 +29,22 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
+    const session = await getServerSession(authOptions);
+
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { error: "Authentication required" },
+        { status: 401 },
+      );
+    }
+
     const { id } = await params;
     const body = await request.json();
-    const { front, back, tags, userId } = body;
+    const { front, back, tags } = body;
 
-    if (!front || !back || !userId) {
+    if (!front || !back) {
       return NextResponse.json(
-        { error: "Front, back, and userId are required" },
+        { error: "Front and back are required" },
         { status: 400 },
       );
     }
@@ -44,7 +55,7 @@ export async function POST(
         back,
         tags: tags || [],
         deckId: id,
-        userId,
+        userId: session.user.id,
       },
     });
 

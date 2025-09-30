@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Plus } from "lucide-react";
@@ -10,6 +11,7 @@ export default function NewCardPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const { data: session, status } = useSession();
   const router = useRouter();
   const [deckId, setDeckId] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
@@ -22,6 +24,16 @@ export default function NewCardPage({
   useEffect(() => {
     params.then(({ id }) => setDeckId(id));
   }, [params]);
+
+  // Redirect to signin if not authenticated
+  if (status === "loading") {
+    return <div>Loading...</div>;
+  }
+
+  if (status === "unauthenticated") {
+    router.push("/auth/signin");
+    return null;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,7 +54,6 @@ export default function NewCardPage({
           front: formData.front,
           back: formData.back,
           tags,
-          userId: "demo-user-id", // TODO: Get from session
         }),
       });
 

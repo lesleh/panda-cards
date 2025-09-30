@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { Plus, BookOpen, Users } from "lucide-react";
+import { BookOpen, Users } from "lucide-react";
+import { Navbar } from "@/components/Navbar";
 
 type DeckWithCounts = {
   id: string;
@@ -38,21 +39,14 @@ export default async function Home() {
   const decks = await getDecks();
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-4xl font-bold text-gray-900">🐼 Panda Cards</h1>
-          <p className="text-gray-600 mt-2">
-            Master new skills with interactive flashcards
-          </p>
-        </div>
-        <Link
-          href="/decks/new"
-          className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
-        >
-          <Plus className="w-4 h-4" />
-          New Deck
-        </Link>
+    <>
+      <Navbar />
+      <div className="container mx-auto px-4 py-8">
+      <div className="mb-8">
+        <h1 className="text-4xl font-bold text-gray-900">🐼 Panda Cards</h1>
+        <p className="text-gray-600 mt-2">
+          Master new skills with interactive flashcards
+        </p>
       </div>
 
       {decks.length === 0 ? (
@@ -121,5 +115,6 @@ export default async function Home() {
         </div>
       )}
     </div>
+    </>
   );
 }

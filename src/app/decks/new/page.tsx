@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Plus } from "lucide-react";
 
 export default function NewDeckPage() {
+  const { data: session, status } = useSession();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -13,6 +15,16 @@ export default function NewDeckPage() {
     description: "",
     isPublic: false,
   });
+
+  // Redirect to signin if not authenticated
+  if (status === "loading") {
+    return <div>Loading...</div>;
+  }
+
+  if (status === "unauthenticated") {
+    router.push("/auth/signin");
+    return null;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +40,6 @@ export default function NewDeckPage() {
           name: formData.name,
           description: formData.description || null,
           isPublic: formData.isPublic,
-          userId: "demo-user-id", // TODO: Get from session
         }),
       });
 
