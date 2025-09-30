@@ -42,10 +42,7 @@ export async function POST(request: NextRequest) {
     const { name, description, isPublic } = body;
 
     if (!name) {
-      return NextResponse.json(
-        { error: "Name is required" },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: "Name is required" }, { status: 400 });
     }
 
     console.log("Creating deck for user:", session.user.email);

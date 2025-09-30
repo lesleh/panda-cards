@@ -56,7 +56,9 @@ export default function SignUpPage() {
         });
 
         if (result?.error) {
-          setError("Account created but sign in failed. Please try signing in manually.");
+          setError(
+            "Account created but sign in failed. Please try signing in manually.",
+          );
         } else {
           router.push("/");
           router.refresh();
@@ -90,7 +92,7 @@ export default function SignUpPage() {
           <ArrowLeft className="w-4 h-4" />
           Back to Home
         </Link>
-        
+
         <h2 className="text-center text-3xl font-bold text-gray-900">
           Create your account
         </h2>

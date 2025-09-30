@@ -60,7 +60,7 @@ export default function SignInPage() {
           <ArrowLeft className="w-4 h-4" />
           Back to Home
         </Link>
-        
+
         <h2 className="text-center text-3xl font-bold text-gray-900">
           Sign in to your account
         </h2>

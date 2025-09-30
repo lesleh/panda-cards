@@ -30,7 +30,9 @@ export function Navbar() {
                 </Link>
                 <div className="flex items-center space-x-2">
                   <User className="h-5 w-5 text-gray-500" />
-                  <span className="text-sm text-gray-700">{session.user?.name || session.user?.email}</span>
+                  <span className="text-sm text-gray-700">
+                    {session.user?.name || session.user?.email}
+                  </span>
                   <button
                     onClick={() => signOut()}
                     className="flex items-center space-x-1 text-gray-500 hover:text-gray-700 transition-colors"
